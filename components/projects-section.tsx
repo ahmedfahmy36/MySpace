@@ -2,6 +2,7 @@
 
 import type React from "react";
 import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import {
   motion,
   AnimatePresence,
@@ -48,7 +49,7 @@ const projects: Project[] = [
     ],
     github: "#",
     live: "https://beta.tasteelaia.com/",
-    image: "/elaia.jpg",
+    image: "/elaia.webp",
   },
   {
     title: "Alqurm",
@@ -65,7 +66,7 @@ const projects: Project[] = [
     ],
     github: "#",
     live: "https://beta.alqurm.com/",
-    image: "/alqurm.jpg",
+    image: "/alqurm.webp",
   },
   {
     title: "Art Meat & Grill (AMG)",
@@ -91,7 +92,7 @@ const projects: Project[] = [
     ],
     github: "#",
     live: "https://artmeat.ae/",
-    image: "/artmeat.png",
+    image: "/artmeat.webp",
   },
   {
     title: "IAssets",
@@ -115,7 +116,7 @@ const projects: Project[] = [
     ],
     github: "#",
     live: "https://iassets.intrazero.org/",
-    image: "/iassets.png",
+    image: "/iassets.webp",
   },
   {
     title: "3Brothers",
@@ -132,7 +133,7 @@ const projects: Project[] = [
     ],
     github: "#",
     live: "https://3-brothers.com/",
-    image: "/3brothers.png",
+    image: "/3brothers.webp",
   },
   {
     title: "Intrazero",
@@ -149,7 +150,7 @@ const projects: Project[] = [
     ],
     github: "#",
     live: "https://www.intrazero.com/en",
-    image: "/intrazero.png",
+    image: "/intrazero.webp",
   },
   {
     title: "SVOIMDB",
@@ -165,7 +166,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/ahmedfahmy36/SVOIMDB",
     live: "https://ahmedfahmy36.github.io/SVOIMDB/",
-    image: "/SVOIMDB.png",
+    image: "/svoimdb.webp",
   },
   {
     title: "Starwarsgeek",
@@ -181,7 +182,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/ahmedfahmy36/Starwarsgeek",
     live: "https://ahmedfahmy36.github.io/Starwarsgeek/",
-    image: "/Starwars.png",
+    image: "/starwars.webp",
   },
   {
     title: "Noxe",
@@ -197,7 +198,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/ahmedfahmy36/Noxe",
     live: "https://ahmedfahmy36.github.io/Noxe/home",
-    image: "/noxe.png",
+    image: "/noxe.webp",
   },
 ];
 
@@ -258,11 +259,13 @@ function ShowcaseCard({
         />
 
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#06080f] border-b border-white/[0.07]">
-          <img
-            src={project.image || "/placeholder.svg"}
+          <Image
+            src={project.image}
             alt={project.title}
-            loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 2560px) 31vw, 24vw"
+            priority={index < 3}
+            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c101b]/80 via-transparent to-transparent" />
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
@@ -412,10 +415,13 @@ function ProjectModal({
             </div>
 
             <div className="relative w-full aspect-video overflow-hidden bg-[#06080f] border-b border-white/[0.08]">
-              <img
-                src={project.image || "/placeholder.svg"}
+              <Image
+                src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover object-top"
+                fill
+                sizes="(max-width: 768px) 94vw, 720px"
+                priority
+                className="object-cover object-top"
               />
             </div>
 

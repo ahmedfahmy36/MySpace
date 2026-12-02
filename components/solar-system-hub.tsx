@@ -167,6 +167,13 @@ export function SolarSystemHub({
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
+    let isTabVisible = !document.hidden;
+
+    const handleVisibility = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) lastTime = performance.now();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
 
     const syncCanvasSize = () => {
       const stage = stageRef.current;
@@ -186,6 +193,10 @@ export function SolarSystemHub({
     if (ro && stageRef.current) ro.observe(stageRef.current);
 
     const tick = (now: number) => {
+      if (!isTabVisible) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
@@ -413,6 +424,7 @@ export function SolarSystemHub({
     rafId = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", handleVisibility);
       ro?.disconnect();
     };
   }, []);

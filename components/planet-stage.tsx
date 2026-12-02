@@ -2,6 +2,7 @@
 
 import type React from "react";
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import {
   JOURNEY_ORDER,
@@ -9,12 +10,19 @@ import {
   type PlanetId,
 } from "@/lib/solar-config";
 import { Mars, Saturn, Jupiter, Neptune, Earth } from "./planets";
-import { AboutSection } from "./about-section";
-import { SkillsSection } from "./skills-section";
-import { ExperienceSection } from "./experience-section";
-import { ProjectsSection } from "./projects-section";
-import { ContactSection } from "./contact-section";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+
+const AboutSection = dynamic(() => import("./about-section").then((m) => m.AboutSection));
+const SkillsSection = dynamic(() => import("./skills-section").then((m) => m.SkillsSection));
+const ExperienceSection = dynamic(() =>
+  import("./experience-section").then((m) => m.ExperienceSection)
+);
+const ProjectsSection = dynamic(() =>
+  import("./projects-section").then((m) => m.ProjectsSection)
+);
+const ContactSection = dynamic(() =>
+  import("./contact-section").then((m) => m.ContactSection)
+);
 
 const PlanetIconMap: Record<
   PlanetId,

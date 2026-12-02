@@ -1,28 +1,59 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import dynamic from "next/dynamic"
 import { AnimatePresence } from "framer-motion"
 import { StarBackground } from "@/components/star-background"
-import { CosmicCursor } from "@/components/cosmic-cursor"
-import { SpaceAudio } from "@/components/space-audio"
-import { SmoothScroll } from "@/components/smooth-scroll"
 import { SolarSystemHub } from "@/components/solar-system-hub"
-import { PlanetStage } from "@/components/planet-stage"
-import { Navigation } from "@/components/navigation"
-import { HeroSection } from "@/components/hero-section"
-import { AboutSection } from "@/components/about-section"
-import { SkillsSection } from "@/components/skills-section"
-import { ExperienceSection } from "@/components/experience-section"
-import { ProjectsSection } from "@/components/projects-section"
-import { ContactSection } from "@/components/contact-section"
-import { Footer } from "@/components/footer"
-import { ScrollRocket } from "@/components/scroll-rocket"
 import {
   JOURNEY_ORDER,
   getPlanetByHash,
   getPlanetById,
   type PlanetId,
 } from "@/lib/solar-config"
+
+// Code-split non-critical & secondary view modules so initial landing JS stays minimal
+const CosmicCursor = dynamic(
+  () => import("@/components/cosmic-cursor").then((m) => m.CosmicCursor),
+  { ssr: false }
+)
+const SpaceAudio = dynamic(
+  () => import("@/components/space-audio").then((m) => m.SpaceAudio),
+  { ssr: false }
+)
+const SmoothScroll = dynamic(
+  () => import("@/components/smooth-scroll").then((m) => m.SmoothScroll),
+  { ssr: false }
+)
+const PlanetStage = dynamic(() =>
+  import("@/components/planet-stage").then((m) => m.PlanetStage)
+)
+const Navigation = dynamic(() =>
+  import("@/components/navigation").then((m) => m.Navigation)
+)
+const HeroSection = dynamic(() =>
+  import("@/components/hero-section").then((m) => m.HeroSection)
+)
+const AboutSection = dynamic(() =>
+  import("@/components/about-section").then((m) => m.AboutSection)
+)
+const SkillsSection = dynamic(() =>
+  import("@/components/skills-section").then((m) => m.SkillsSection)
+)
+const ExperienceSection = dynamic(() =>
+  import("@/components/experience-section").then((m) => m.ExperienceSection)
+)
+const ProjectsSection = dynamic(() =>
+  import("@/components/projects-section").then((m) => m.ProjectsSection)
+)
+const ContactSection = dynamic(() =>
+  import("@/components/contact-section").then((m) => m.ContactSection)
+)
+const Footer = dynamic(() => import("@/components/footer").then((m) => m.Footer))
+const ScrollRocket = dynamic(
+  () => import("@/components/scroll-rocket").then((m) => m.ScrollRocket),
+  { ssr: false }
+)
 
 export default function HomePage() {
   const [viewMode, setViewMode] = useState<"solar" | "linear">("solar")
@@ -82,9 +113,11 @@ export default function HomePage() {
     return () => window.removeEventListener("keydown", onKey)
   }, [viewMode, jumpToPlanet])
 
+  const needsSmoothScroll = viewMode === "linear" || activePlanet !== null
+
   return (
     <>
-      <SmoothScroll />
+      {needsSmoothScroll && <SmoothScroll />}
       <main className="relative min-h-[100dvh] w-full overflow-x-clip">
         <StarBackground />
         <CosmicCursor />
