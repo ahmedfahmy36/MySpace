@@ -1,204 +1,185 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { useId } from "react"
 
 export function Mars({ size = 24, className = "" }: { size?: number; className?: string }) {
+  const id = useId()
   return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      className={className}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-    >
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden="true">
       <defs>
-        <radialGradient id="marsGradientNav" cx="35%" cy="35%">
-          <stop offset="0%" stopColor="#e8967a" />
-          <stop offset="40%" stopColor="#c44536" />
-          <stop offset="100%" stopColor="#5c2018" />
+        <radialGradient id={`${id}-base`} cx="32%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#e29d7e" />
+          <stop offset="45%" stopColor="#a84934" />
+          <stop offset="85%" stopColor="#4c1d15" />
+          <stop offset="100%" stopColor="#1b0a08" />
         </radialGradient>
-        <radialGradient id="marsShadow" cx="70%" cy="70%">
-          <stop offset="0%" stopColor="transparent" />
-          <stop offset="60%" stopColor="transparent" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0.5" />
+        <radialGradient id={`${id}-shadow`} cx="75%" cy="72%" r="65%">
+          <stop offset="0%" stopColor="#040508" stopOpacity="0.72" />
+          <stop offset="55%" stopColor="#040508" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="transparent" />
         </radialGradient>
       </defs>
-      <circle cx="50" cy="50" r="45" fill="url(#marsGradientNav)" />
-      {/* Dark regions */}
-      <ellipse cx="35" cy="42" rx="12" ry="10" fill="#5c2018" opacity="0.5" />
-      <ellipse cx="62" cy="55" rx="10" ry="8" fill="#5c2018" opacity="0.4" />
-      <ellipse cx="50" cy="68" rx="8" ry="5" fill="#5c2018" opacity="0.35" />
-      {/* Polar cap */}
-      <ellipse cx="50" cy="12" rx="18" ry="6" fill="#fff" opacity="0.7" />
-      {/* Olympus Mons */}
-      <circle cx="65" cy="38" r="5" fill="#e8967a" opacity="0.6" />
-      {/* Shadow */}
-      <circle cx="50" cy="50" r="45" fill="url(#marsShadow)" />
-    </motion.svg>
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-base)`} />
+      <ellipse cx="38" cy="46" rx="14" ry="8" fill="#5e2419" opacity="0.45" transform="rotate(-12 38 46)" />
+      <ellipse cx="62" cy="58" rx="11" ry="6" fill="#421811" opacity="0.4" />
+      <ellipse cx="48" cy="14" rx="15" ry="4.5" fill="#f3ebe4" opacity="0.45" />
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-shadow)`} />
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#f0b79d" strokeOpacity="0.22" strokeWidth="1.2" />
+    </svg>
   )
 }
 
 export function Saturn({ size = 24, className = "" }: { size?: number; className?: string }) {
+  const id = useId()
   return (
-    <motion.svg
-      width={size}
-      height={size * 0.7}
+    <svg
+      width={size * 1.35}
+      height={size}
       viewBox="0 0 140 100"
       className={className}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 25, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+      aria-hidden="true"
     >
       <defs>
-        <radialGradient id="saturnGradientNav" cx="35%" cy="35%">
-          <stop offset="0%" stopColor="#f5e6c8" />
-          <stop offset="50%" stopColor="#dab86f" />
-          <stop offset="100%" stopColor="#8b6914" />
+        <radialGradient id={`${id}-base`} cx="34%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#f0e1c2" />
+          <stop offset="50%" stopColor="#c7a46b" />
+          <stop offset="90%" stopColor="#5d4828" />
+          <stop offset="100%" stopColor="#1c150c" />
         </radialGradient>
-        <radialGradient id="saturnShadow" cx="70%" cy="70%">
-          <stop offset="0%" stopColor="transparent" />
-          <stop offset="60%" stopColor="transparent" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0.4" />
-        </radialGradient>
-      </defs>
-      {/* Rings behind */}
-      <ellipse cx="70" cy="50" rx="60" ry="12" fill="none" stroke="#8b6914" strokeWidth="3" opacity="0.3" />
-      <ellipse cx="70" cy="50" rx="55" ry="10" fill="none" stroke="#a67c52" strokeWidth="5" opacity="0.4" />
-      <ellipse cx="70" cy="50" rx="48" ry="7" fill="none" stroke="#c4a35a" strokeWidth="4" opacity="0.5" />
-      {/* Planet */}
-      <circle cx="70" cy="50" r="30" fill="url(#saturnGradientNav)" />
-      {/* Bands */}
-      <ellipse cx="70" cy="38" rx="28" ry="3" fill="#c4a35a" opacity="0.4" />
-      <ellipse cx="70" cy="50" rx="29" ry="4" fill="#f5e6c8" opacity="0.3" />
-      <ellipse cx="70" cy="62" rx="27" ry="3" fill="#a67c52" opacity="0.4" />
-      {/* Shadow */}
-      <circle cx="70" cy="50" r="30" fill="url(#saturnShadow)" />
-      {/* Rings in front */}
-      <path d="M 10 50 Q 40 45 70 50" fill="none" stroke="#c4a35a" strokeWidth="4" opacity="0.5" />
-      <path d="M 15 50 Q 42 46 70 50" fill="none" stroke="#a67c52" strokeWidth="5" opacity="0.4" />
-      <path d="M 22 50 Q 45 47 70 50" fill="none" stroke="#8b6914" strokeWidth="3" opacity="0.3" />
-    </motion.svg>
-  )
-}
-
-export function Neptune({ size = 24, className = "" }: { size?: number; className?: string }) {
-  return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      className={className}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 30, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-    >
-      <defs>
-        <radialGradient id="neptuneGradientNav" cx="35%" cy="35%">
-          <stop offset="0%" stopColor="#7b9fe8" />
-          <stop offset="50%" stopColor="#4361c2" />
-          <stop offset="100%" stopColor="#1e3570" />
-        </radialGradient>
-        <radialGradient id="neptuneShadow" cx="70%" cy="70%">
-          <stop offset="0%" stopColor="transparent" />
-          <stop offset="60%" stopColor="transparent" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0.5" />
+        <radialGradient id={`${id}-shadow`} cx="74%" cy="72%" r="65%">
+          <stop offset="0%" stopColor="#040508" stopOpacity="0.7" />
+          <stop offset="55%" stopColor="#040508" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="transparent" />
         </radialGradient>
       </defs>
-      <circle cx="50" cy="50" r="45" fill="url(#neptuneGradientNav)" />
-      {/* Atmospheric bands */}
-      <ellipse cx="50" cy="35" rx="38" ry="5" fill="#7b9fe8" opacity="0.4" />
-      <ellipse cx="50" cy="50" rx="42" ry="4" fill="#2d4a9e" opacity="0.5" />
-      <ellipse cx="50" cy="65" rx="36" ry="5" fill="#7b9fe8" opacity="0.35" />
-      {/* Great Dark Spot */}
-      <ellipse cx="35" cy="48" rx="10" ry="7" fill="#1e3570" opacity="0.6" />
-      {/* Bright clouds */}
-      <ellipse cx="42" cy="42" rx="6" ry="2" fill="#b5d4ff" opacity="0.5" />
-      <ellipse cx="60" cy="58" rx="5" ry="2" fill="#b5d4ff" opacity="0.4" />
-      {/* Shadow */}
-      <circle cx="50" cy="50" r="45" fill="url(#neptuneShadow)" />
-    </motion.svg>
-  )
-}
-
-export function Earth({ size = 24, className = "" }: { size?: number; className?: string }) {
-  return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      className={className}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-    >
-      <defs>
-        <radialGradient id="earthGradientNav" cx="35%" cy="35%">
-          <stop offset="0%" stopColor="#6b93d6" />
-          <stop offset="50%" stopColor="#4a7ab8" />
-          <stop offset="100%" stopColor="#1e3a5f" />
-        </radialGradient>
-        <radialGradient id="earthShadow" cx="70%" cy="70%">
-          <stop offset="0%" stopColor="transparent" />
-          <stop offset="60%" stopColor="transparent" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0.5" />
-        </radialGradient>
-      </defs>
-      <circle cx="50" cy="50" r="45" fill="url(#earthGradientNav)" />
-      {/* Continents */}
-      <path d="M25 35 Q38 28 48 38 Q45 52 32 55 Q22 48 25 35" fill="#228b22" opacity="0.85" />
-      <path d="M52 25 Q68 28 72 42 Q68 52 58 50 Q50 38 52 25" fill="#228b22" opacity="0.8" />
-      <path d="M55 55 Q70 58 75 72 Q65 78 52 72 Q53 62 55 55" fill="#228b22" opacity="0.75" />
-      <path d="M30 60 Q40 58 45 68 Q38 75 28 70 Q28 65 30 60" fill="#228b22" opacity="0.7" />
-      {/* Ice caps */}
-      <ellipse cx="50" cy="10" rx="22" ry="8" fill="#fff" opacity="0.8" />
-      <ellipse cx="50" cy="90" rx="18" ry="6" fill="#fff" opacity="0.7" />
-      {/* Clouds */}
-      <ellipse cx="38" cy="40" rx="12" ry="3" fill="#fff" opacity="0.5" transform="rotate(-15 38 40)" />
-      <ellipse cx="62" cy="55" rx="10" ry="2.5" fill="#fff" opacity="0.45" transform="rotate(20 62 55)" />
-      <ellipse cx="45" cy="70" rx="8" ry="2" fill="#fff" opacity="0.4" transform="rotate(-10 45 70)" />
-      {/* Shadow */}
-      <circle cx="50" cy="50" r="45" fill="url(#earthShadow)" />
-    </motion.svg>
+      <g transform="rotate(-16 70 50)">
+        {/* Back rings */}
+        <ellipse cx="70" cy="50" rx="60" ry="13" fill="none" stroke="#c7a46b" strokeWidth="2.5" opacity="0.28" />
+        <ellipse cx="70" cy="50" rx="52" ry="10.5" fill="none" stroke="#e4cda0" strokeWidth="3.5" opacity="0.42" />
+        {/* Planet body */}
+        <circle cx="70" cy="50" r="28" fill={`url(#${id}-base)`} />
+        <ellipse cx="70" cy="40" rx="26" ry="2.6" fill="#a8834b" opacity="0.35" />
+        <ellipse cx="70" cy="50" rx="27" ry="3.2" fill="#f3e5c8" opacity="0.22" />
+        <ellipse cx="70" cy="60" rx="25" ry="2.6" fill="#7c5f34" opacity="0.35" />
+        <circle cx="70" cy="50" r="28" fill={`url(#${id}-shadow)`} />
+        {/* Front ring arc */}
+        <path
+          d="M 10 50 A 60 13 0 0 0 130 50"
+          fill="none"
+          stroke="#d9bc86"
+          strokeWidth="2.8"
+          opacity="0.58"
+        />
+        <path
+          d="M 18 50 A 52 10.5 0 0 0 122 50"
+          fill="none"
+          stroke="#efe0be"
+          strokeWidth="2.2"
+          opacity="0.45"
+        />
+      </g>
+    </svg>
   )
 }
 
 export function Jupiter({ size = 24, className = "" }: { size?: number; className?: string }) {
+  const id = useId()
   return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      className={className}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 22, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-    >
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden="true">
       <defs>
-        <radialGradient id="jupiterGradientNav" cx="35%" cy="35%">
-          <stop offset="0%" stopColor="#f4d8b8" />
-          <stop offset="50%" stopColor="#d4a574" />
-          <stop offset="100%" stopColor="#a67c52" />
+        <radialGradient id={`${id}-base`} cx="32%" cy="30%" r="72%">
+          <stop offset="0%" stopColor="#efe0c8" />
+          <stop offset="50%" stopColor="#c49b72" />
+          <stop offset="88%" stopColor="#5e432c" />
+          <stop offset="100%" stopColor="#1b130d" />
         </radialGradient>
-        <radialGradient id="jupiterShadow" cx="70%" cy="70%">
-          <stop offset="0%" stopColor="transparent" />
-          <stop offset="60%" stopColor="transparent" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0.5" />
+        <radialGradient id={`${id}-shadow`} cx="74%" cy="72%" r="65%">
+          <stop offset="0%" stopColor="#040508" stopOpacity="0.72" />
+          <stop offset="55%" stopColor="#040508" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="transparent" />
         </radialGradient>
+        <clipPath id={`${id}-clip`}>
+          <circle cx="50" cy="50" r="44" />
+        </clipPath>
       </defs>
-      <circle cx="50" cy="50" r="45" fill="url(#jupiterGradientNav)" />
-      {/* Cloud bands */}
-      <ellipse cx="50" cy="25" rx="42" ry="4" fill="#c4916f" opacity="0.6" />
-      <ellipse cx="50" cy="35" rx="44" ry="3" fill="#f4d8b8" opacity="0.5" />
-      <ellipse cx="50" cy="45" rx="43" ry="4" fill="#b8845f" opacity="0.7" />
-      <ellipse cx="50" cy="55" rx="44" ry="3" fill="#d4a574" opacity="0.5" />
-      <ellipse cx="50" cy="65" rx="42" ry="4" fill="#c4916f" opacity="0.6" />
-      <ellipse cx="50" cy="75" rx="40" ry="3" fill="#b8845f" opacity="0.5" />
-      {/* Great Red Spot */}
-      <ellipse cx="65" cy="58" rx="10" ry="7" fill="#d4775f" opacity="0.8" />
-      <ellipse cx="65" cy="58" rx="7" ry="5" fill="#e88870" opacity="0.6" />
-      {/* Turbulence swirls */}
-      <path d="M 30 40 Q 35 38 38 42" fill="none" stroke="#c4916f" strokeWidth="1.5" opacity="0.4" />
-      <path d="M 70 48 Q 75 46 78 50" fill="none" stroke="#b8845f" strokeWidth="1.5" opacity="0.4" />
-      {/* Shadow */}
-      <circle cx="50" cy="50" r="45" fill="url(#jupiterShadow)" />
-    </motion.svg>
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-base)`} />
+      <g clipPath={`url(#${id}-clip)`}>
+        <rect x="0" y="24" width="100" height="7" fill="#a87b56" opacity="0.48" />
+        <rect x="0" y="38" width="100" height="5" fill="#f3e5cf" opacity="0.28" />
+        <rect x="0" y="48" width="100" height="8" fill="#8f6343" opacity="0.52" />
+        <rect x="0" y="64" width="100" height="6" fill="#a87b56" opacity="0.4" />
+        <ellipse cx="62" cy="56" rx="9" ry="5.5" fill="#b85b42" opacity="0.65" />
+      </g>
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-shadow)`} />
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#f0dfc8" strokeOpacity="0.2" strokeWidth="1.2" />
+    </svg>
+  )
+}
+
+export function Neptune({ size = 24, className = "" }: { size?: number; className?: string }) {
+  const id = useId()
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <defs>
+        <radialGradient id={`${id}-base`} cx="32%" cy="30%" r="72%">
+          <stop offset="0%" stopColor="#9db8de" />
+          <stop offset="48%" stopColor="#4c6fa8" />
+          <stop offset="88%" stopColor="#1b2d52" />
+          <stop offset="100%" stopColor="#091020" />
+        </radialGradient>
+        <radialGradient id={`${id}-shadow`} cx="74%" cy="72%" r="65%">
+          <stop offset="0%" stopColor="#040508" stopOpacity="0.72" />
+          <stop offset="55%" stopColor="#040508" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="transparent" />
+        </radialGradient>
+        <clipPath id={`${id}-clip`}>
+          <circle cx="50" cy="50" r="44" />
+        </clipPath>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-base)`} />
+      <g clipPath={`url(#${id}-clip)`}>
+        <ellipse cx="50" cy="36" rx="42" ry="4" fill="#9db8de" opacity="0.28" />
+        <ellipse cx="50" cy="54" rx="44" ry="4" fill="#233b6e" opacity="0.45" />
+        <ellipse cx="38" cy="48" rx="9" ry="5" fill="#182a4f" opacity="0.55" />
+      </g>
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-shadow)`} />
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#b3cce8" strokeOpacity="0.24" strokeWidth="1.2" />
+    </svg>
+  )
+}
+
+export function Earth({ size = 24, className = "" }: { size?: number; className?: string }) {
+  const id = useId()
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <defs>
+        <radialGradient id={`${id}-base`} cx="32%" cy="30%" r="72%">
+          <stop offset="0%" stopColor="#7fa6c9" />
+          <stop offset="50%" stopColor="#355d87" />
+          <stop offset="88%" stopColor="#12243b" />
+          <stop offset="100%" stopColor="#060c16" />
+        </radialGradient>
+        <radialGradient id={`${id}-shadow`} cx="74%" cy="72%" r="65%">
+          <stop offset="0%" stopColor="#040508" stopOpacity="0.72" />
+          <stop offset="55%" stopColor="#040508" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="transparent" />
+        </radialGradient>
+        <clipPath id={`${id}-clip`}>
+          <circle cx="50" cy="50" r="44" />
+        </clipPath>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-base)`} />
+      <g clipPath={`url(#${id}-clip)`}>
+        <path d="M24 34 Q38 26 48 38 Q44 52 30 56 Q20 48 24 34" fill="#4f7a65" opacity="0.78" />
+        <path d="M54 24 Q68 28 72 44 Q66 52 56 48 Q50 38 54 24" fill="#4f7a65" opacity="0.72" />
+        <path d="M56 58 Q68 62 72 74 Q62 78 52 70 Z" fill="#4f7a65" opacity="0.65" />
+        <ellipse cx="42" cy="40" rx="14" ry="2.6" fill="#eceae4" opacity="0.34" transform="rotate(-14 42 40)" />
+        <ellipse cx="62" cy="58" rx="11" ry="2.2" fill="#eceae4" opacity="0.28" transform="rotate(16 62 58)" />
+      </g>
+      <circle cx="50" cy="50" r="44" fill={`url(#${id}-shadow)`} />
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#a6c8e8" strokeOpacity="0.28" strokeWidth="1.2" />
+    </svg>
   )
 }
 
@@ -206,10 +187,12 @@ export function SectionTitle({
   planet,
   number,
   title,
+  subtitle,
 }: {
   planet: "mars" | "saturn" | "neptune" | "earth" | "jupiter"
   number: string
   title: string
+  subtitle?: string
 }) {
   const PlanetComponent = {
     mars: Mars,
@@ -220,17 +203,27 @@ export function SectionTitle({
   }[planet]
 
   return (
-    <motion.h2
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="text-xl xs:text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 flex items-center gap-2.5 sm:gap-4"
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="mb-10 sm:mb-14"
     >
-      <PlanetComponent size={32} className="shrink-0 w-7 h-7 sm:w-9 sm:h-9" />
-      <span className="text-primary font-mono text-sm sm:text-lg">{number}.</span>
-      <span className="whitespace-nowrap">{title}</span>
-      <span className="h-px bg-border flex-1 ml-2 sm:ml-4 min-w-[20px]" />
-    </motion.h2>
+      <div className="flex items-center gap-3 mb-3">
+        <PlanetComponent size={22} className="shrink-0" />
+        <span className="h-px bg-white/[0.09] flex-1" />
+      </div>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <h2 className="text-3xl xs:text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-foreground leading-[1.02]">
+          {title}
+        </h2>
+        {subtitle && (
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-md leading-relaxed">
+            {subtitle}
+          </p>
+        )}
+      </div>
+    </motion.div>
   )
 }

@@ -13,11 +13,11 @@ export function AnimatedSection({ children, id, className = "" }: AnimatedSectio
   return (
     <motion.section
       id={id}
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`py-16 sm:py-24 2xl:py-32 px-4 sm:px-6 2xl:px-12 overflow-x-clip ${className}`}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative z-10 py-14 xs:py-16 sm:py-24 2xl:py-28 4k:py-36 px-3.5 xs:px-4 sm:px-6 lg:px-8 overflow-x-clip ${className}`}
     >
       {children}
     </motion.section>

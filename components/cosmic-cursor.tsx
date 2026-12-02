@@ -1,157 +1,123 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { motion } from "framer-motion";
-
-interface Particle {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
-  alpha: number;
-  vx: number;
-  vy: number;
-  color: string;
-}
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 
 export function CosmicCursor() {
-  const [isTouchDevice, setIsTouchDevice] = useState(true);
-  const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
-  const particlesRef = useRef<Particle[]>([]);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const particleIdRef = useRef(0);
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [cursorLabel, setCursorLabel] = useState<string | null>(null);
+  const [isInteractive, setIsInteractive] = useState(false);
+
+  const visibleRef = useRef(false);
+  const labelRef = useRef<string | null>(null);
+  const interactiveRef = useRef(false);
+
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+
+  const springX = useSpring(cursorX, { damping: 30, stiffness: 420, mass: 0.22 });
+  const springY = useSpring(cursorY, { damping: 30, stiffness: 420, mass: 0.22 });
 
   useEffect(() => {
-    // Only enable on desktop pointer devices
-    if (window.matchMedia("(pointer: fine)").matches) {
-      setIsTouchDevice(false);
-    } else {
-      return;
-    }
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer || reducedMotion) return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener("resize", handleResize);
-
-    const colors = ["#38bdf8", "#818cf8", "#c084fc", "#f472b6", "#fbbf24"];
+    setEnabled(true);
 
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
 
-      // Spawn stardust particles
-      if (Math.random() > 0.4) {
-        particlesRef.current.push({
-          id: particleIdRef.current++,
-          x: e.clientX + (Math.random() - 0.5) * 8,
-          y: e.clientY + (Math.random() - 0.5) * 8,
-          size: Math.random() * 2 + 1,
-          alpha: 0.9,
-          vx: (Math.random() - 0.5) * 1.2,
-          vy: (Math.random() - 0.5) * 1.2 + 0.3, // gently sink
-          color: colors[Math.floor(Math.random() * colors.length)],
-        });
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
       }
 
-      // Check if hovering over interactive element
       const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "BUTTON" ||
-          target.tagName === "A" ||
-          target.closest("button") ||
-          target.closest("a") ||
-          target.classList.contains("cursor-pointer") ||
-          target.getAttribute("role") === "button")
-      ) {
-        setIsHoveringInteractive(true);
-      } else {
-        setIsHoveringInteractive(false);
+      if (!target) return;
+
+      const labelEl = target.closest("[data-cursor]") as HTMLElement | null;
+      const nextLabel = labelEl ? labelEl.getAttribute("data-cursor") : null;
+      const nextInteractive = Boolean(
+        nextLabel ||
+          target.closest("a, button, [role='button'], input, textarea") ||
+          target.classList.contains("cursor-pointer")
+      );
+
+      if (nextLabel !== labelRef.current) {
+        labelRef.current = nextLabel;
+        setCursorLabel(nextLabel);
+      }
+      if (nextInteractive !== interactiveRef.current) {
+        interactiveRef.current = nextInteractive;
+        setIsInteractive(nextInteractive);
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-
-    // Render loop for stardust canvas
-    let animationId: number;
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      const particles = particlesRef.current;
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.alpha -= 0.02;
-
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-
-        ctx.beginPath();
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      animationId = requestAnimationFrame(render);
+    const handleMouseLeave = () => {
+      visibleRef.current = false;
+      labelRef.current = null;
+      interactiveRef.current = false;
+      setVisible(false);
+      setCursorLabel(null);
+      setIsInteractive(false);
     };
 
-    animationId = requestAnimationFrame(render);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, []);
+  }, [cursorX, cursorY]);
 
-  if (isTouchDevice) return null;
+  if (!enabled) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-
-      {/* Orbiting Ring / Gravitational Well Cursor */}
+    <div className="fixed inset-0 pointer-events-none z-[70] overflow-hidden" aria-hidden="true">
       <motion.div
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-        animate={{
-          x: mousePos.x,
-          y: mousePos.y,
-          scale: isHoveringInteractive ? 1.6 : 1,
-        }}
-        transition={{ type: "spring", damping: 30, stiffness: 450, mass: 0.2 }}
+        style={{ x: springX, y: springY }}
+        animate={{ opacity: visible ? 1 : 0 }}
+        transition={{ duration: 0.15 }}
+        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
       >
-        {/* Core Photon */}
-        <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_var(--primary)] mx-auto my-auto" />
-
-        {/* Orbiting Gravitational Ring */}
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: isHoveringInteractive ? 2 : 6, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-300 ${
-            isHoveringInteractive
-              ? "w-10 h-10 border-primary/60 border-dashed"
-              : "w-6 h-6 border-white/20"
-          }`}
-        >
-          {/* Micro-moon satellite */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
-        </motion.div>
+        <AnimatePresence mode="wait">
+          {cursorLabel ? (
+            <motion.div
+              key={cursorLabel}
+              initial={{ scale: 0.72, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.72, opacity: 0 }}
+              transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="px-3.5 py-1.5 rounded-full bg-primary text-primary-foreground font-mono text-[10px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap shadow-[0_8px_24px_rgba(226,180,107,0.3)]"
+            >
+              {cursorLabel}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="reticle"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{
+                scale: isInteractive ? 1.4 : 1,
+                opacity: isInteractive ? 0.9 : 0.42,
+              }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className={`relative w-7 h-7 rounded-full border transition-colors duration-200 ${
+                isInteractive ? "border-primary" : "border-foreground/35"
+              }`}
+            >
+              <span
+                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 rounded-full ${
+                  isInteractive ? "bg-primary" : "bg-foreground/60"
+                }`}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
     </div>
   );
