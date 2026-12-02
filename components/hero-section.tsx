@@ -29,7 +29,7 @@ export function HeroSection() {
     { word: "Ahmed", startIndex: 0 },
     { word: "Fahmy", startIndex: 6 },
   ]
-  const title = "Front-End Developer"
+  const title = "Full-Stack Web Developer"
 
   return (
     <section className="min-h-screen flex flex-col items-center justify-center relative px-3 xs:px-4 sm:px-6 overflow-hidden">
@@ -87,7 +87,7 @@ export function HeroSection() {
           transition={{ delay: 1.2, duration: 0.6 }}
           className="text-xs xs:text-sm sm:text-base md:text-lg 2xl:text-xl text-muted-foreground max-w-xs xs:max-w-sm sm:max-w-xl md:max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed px-2"
         >
-          A dedicated Front-End Developer specializing in building beautiful and functional web applications.
+          Full-Stack Web Developer building complete, fast, and responsive web applications across the JavaScript ecosystem and custom Shopify Hydrogen storefronts.
         </motion.p>
 
         <motion.div
@@ -136,7 +136,7 @@ export function HeroSection() {
           transition={{ delay: 1.6, duration: 0.6 }}
         >
           <Button asChild size="lg" className="group">
-            <a href="/Ahmed Mohamed Fahmy.pdf"download target="_blank" rel="noopener noreferrer">
+            <a href="/Ahmed Mohamed Fahmy.pdf" download target="_blank" rel="noopener noreferrer">
               <Download className="w-4 h-4 mr-2" />
               Download My CV
             </a>

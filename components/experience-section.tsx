@@ -7,18 +7,32 @@ import { SectionTitle } from "./planets"
 
 const experiences = [
   {
+    title: "Full-Stack Developer",
+    company: "Innovex Agency",
+    location: "",
+    period: "Jun 2026 – Present",
+    type: "Full-time",
+    responsibilities: [
+      "Planned and built full-stack web applications using Node.js, Express.js, MongoDB, React, and Next.js, handling both backend APIs and frontend interfaces.",
+      "Built custom headless e-commerce storefronts with Shopify Hydrogen and Oxygen, along with standard Shopify projects and Storefront API integrations.",
+      "Set up RESTful APIs, MongoDB data models, and authentication/authorization flows to support client features and admin dashboards.",
+      "Worked closely with designers and product leads to turn wireframes into responsive, accessible, and SEO-friendly web apps.",
+    ],
+  },
+  {
     title: "Front-End Developer",
     company: "Intrazero",
     location: "Egypt",
-    period: "May 2024 - Present",
+    period: "2024 – 2026",
     type: "Full-time",
     responsibilities: [
-      "Developed and maintained the company's core website using React, Next.js, and SCSS, ensuring optimal performance, responsiveness, and accessibility.",
-      "Improved legacy codebases by fixing bugs, refactoring UI components, and aligning UX with modern standards.",
-      "Collaborated with design and backend teams to integrate APIs and boost SEO using SSR and optimized routing.",
+      "Developed and maintained the company's core website, leveraging Next.js, React, and TypeScript to ensure optimal performance, responsiveness, and accessibility.",
+      "Integrated complex UI/UX designs into robust, production-ready code, focusing on high visual fidelity and user interaction within the Next.js framework.",
+      "Contributed to server-side frontend development by utilizing PHP, Laravel, and Blade templates for specific high-traffic application features and internal tools, ensuring effective API integration.",
+      "Boosted SEO and load times through efficient server-side rendering (SSR) implementation and optimized routing in the Next.js application.",
+      "Improved legacy codebases by conducting bug fixes, refactoring UI components, and aligning UX with modern industry standards.",
     ],
   },
- 
 ]
 
 export function ExperienceSection() {
@@ -47,10 +61,12 @@ export function ExperienceSection() {
                     <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
                     {exp.period}
                   </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
-                    {exp.location}
-                  </span>
+                  {exp.location && (
+                    <span className="flex items-center gap-1">
+                      <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
+                      {exp.location}
+                    </span>
+                  )}
                   <span className="flex items-center gap-1">
                     <Briefcase className="w-3 h-3 sm:w-4 sm:h-4" />
                     {exp.type}

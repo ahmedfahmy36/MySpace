@@ -6,18 +6,34 @@ import { useState } from "react"
 import { SectionTitle } from "./planets"
 
 const skills = [
-  { name: "HTML5", color: "#e34f26", icon: "H5" },
-  { name: "CSS3", color: "#1572b6", icon: "C3" },
-  { name: "JavaScript", color: "#f7df1e", icon: "JS" },
-  { name: "TypeScript", color: "#3178c6", icon: "TS" },
   { name: "React", color: "#61dafb", icon: "⚛" },
-  { name: "Angular", color: "#dd0031", icon: "Ng" },
   { name: "Next.js", color: "#ffffff", icon: "N" },
-  { name: "Bootstrap", color: "#7952b3", icon: "B" },
+  { name: "TypeScript", color: "#3178c6", icon: "TS" },
+  { name: "JavaScript", color: "#f7df1e", icon: "JS" },
+  { name: "Node.js", color: "#68a063", icon: "Nd" },
+  { name: "Express.js", color: "#e5e7eb", icon: "Ex" },
+  { name: "MongoDB", color: "#47a248", icon: "Mg" },
+  { name: "Shopify", color: "#95bf47", icon: "Sh" },
+  { name: "Hydrogen", color: "#38bdf8", icon: "H₂" },
+  { name: "Angular", color: "#dd0031", icon: "Ng" },
+  { name: "Vue / Nuxt", color: "#42b883", icon: "Vu" },
+  { name: "PHP", color: "#777bb4", icon: "PHP" },
+  { name: "Laravel", color: "#ff2d20", icon: "Lv" },
   { name: "Tailwind", color: "#06b6d4", icon: "≋" },
-  { name: "SCSS", color: "#cc6699", icon: "S" },
+  { name: "Bootstrap", color: "#7952b3", icon: "B" },
+  { name: "HTML5", color: "#e34f26", icon: "H5" },
+  { name: "CSS / SCSS", color: "#cc6699", icon: "C3" },
   { name: "Git", color: "#f05032", icon: "⌥" },
-  { name: "Vite", color: "#646cff", icon: "⚡" },
+]
+
+const coreCompetencies = [
+  "Shopify Oxygen & Storefront API",
+  "REST APIs & API Integration",
+  "State Management",
+  "Clean Architecture & SOLID",
+  "Design Patterns & OOP",
+  "Data Structures & Algorithms",
+  "SSR & SEO Optimization",
 ]
 
 function SkillCube({ skill, index }: { skill: (typeof skills)[0]; index: number }) {
@@ -105,6 +121,23 @@ export function SkillsSection() {
         >
           Hover over the cubes to reveal skill names
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mt-6 sm:mt-8"
+        >
+          {coreCompetencies.map((item) => (
+            <span
+              key={item}
+              className="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-mono bg-card border border-border/80 text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors"
+            >
+              {item}
+            </span>
+          ))}
+        </motion.div>
       </div>
     </AnimatedSection>
   )

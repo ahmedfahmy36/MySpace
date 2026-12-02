@@ -8,8 +8,9 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Ahmed Fahmy | Front-End Developer",
-  description: "Front-End Developer specializing in building beautiful and functional web applications.",
+  title: "Ahmed Fahmy | Full-Stack Web Developer",
+  description:
+    "Full-Stack Web Developer specializing in Node.js, Express.js, MongoDB, React, Next.js, and custom headless Shopify Hydrogen storefronts.",
   icons: {
     icon: "/icon.png",
     apple: "/apple-icon.png",

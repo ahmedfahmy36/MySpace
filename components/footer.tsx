@@ -47,7 +47,7 @@ export function Footer() {
           </a>
         </div>
         <p className="text-sm text-muted-foreground font-mono text-center">Designed & Built by Ahmed Fahmy</p>
-        <p className="text-xs text-muted-foreground">© 2025 All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">© 2026 All rights reserved.</p>
       </div>
     </motion.footer>
   )
