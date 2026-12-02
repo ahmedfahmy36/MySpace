@@ -31,12 +31,41 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://my-space-portfolio-ahmedfahmy.vercel.app"),
   title: "Ahmed Fahmy — Full-Stack Web Developer",
   description:
     "Full-Stack Web Developer building complete web applications across Next.js, React, Node.js, MongoDB, and custom headless Shopify Hydrogen storefronts.",
   icons: {
-    icon: "/icon.png",
-    apple: "/apple-icon.png",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-dark-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/icon.png",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://my-space-portfolio-ahmedfahmy.vercel.app",
+    siteName: "Ahmed Fahmy",
+    title: "Ahmed Fahmy — Full-Stack Web Developer",
+    description:
+      "Interactive Solar System portfolio — Full-Stack Web Developer specializing in Next.js, React, Node.js, MongoDB, and custom headless Shopify Hydrogen storefronts.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Ahmed Fahmy — Full-Stack Web Developer Interactive Solar System Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ahmed Fahmy — Full-Stack Web Developer",
+    description:
+      "Interactive Solar System portfolio — Full-Stack Web Developer specializing in Next.js, React, Node.js, MongoDB, and Shopify Hydrogen.",
+    images: ["/og-image.png"],
   },
 }
 

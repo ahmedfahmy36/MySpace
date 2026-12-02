@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#141c33" />
+      <stop offset="55%" stop-color="#080b14" />
+      <stop offset="100%" stop-color="#05070d" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4d6" />
+      <stop offset="45%" stop-color="#e2b46b" />
+      <stop offset="100%" stop-color="#b88136" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2b46b" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#e2b46b" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#7aa2f7" stop-opacity="0.7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep space rounded squircle -->
+  <rect width="512" height="512" rx="116" fill="url(#bgGlow)" />
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" />
+
+  <!-- Subtle stars -->
+  <circle cx="108" cy="112" r="4" fill="#f0eee9" opacity="0.55" />
+  <circle cx="404" cy="134" r="3" fill="#7aa2f7" opacity="0.7" />
+  <circle cx="388" cy="398" r="3.5" fill="#f0eee9" opacity="0.45" />
+  <circle cx="122" cy="396" r="2.5" fill="#e2b46b" opacity="0.55" />
+
+  <!-- Back orbital ellipse -->
+  <g transform="rotate(-26 256 256)">
+    <ellipse cx="256" cy="256" rx="194" ry="74" fill="none" stroke="url(#ringGrad)" stroke-width="10" opacity="0.85" />
+    <!-- Orbiting golden planet node -->
+    <circle cx="436" cy="230" r="18" fill="url(#goldGrad)" />
+    <circle cx="436" cy="230" r="28" fill="#e2b46b" opacity="0.22" />
+  </g>
+
+  <!-- Crisp geometric AF monogram (drawn as vector paths so it never depends on system fonts) -->
+  <!-- Letter A -->
+  <path
+    d="M114 344 L178 166 L216 166 L278 344 L236 344 L224 304 L168 304 L156 344 Z M178 270 L214 270 L196 212 Z"
+    fill="#f0eee9"
+  />
+  <!-- Letter F -->
+  <path
+    d="M294 166 L402 166 L402 200 L334 200 L334 242 L390 242 L390 274 L334 274 L334 344 L294 344 Z"
+    fill="url(#goldGrad)"
+  />
+</svg>
