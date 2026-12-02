@@ -226,8 +226,8 @@ export function SolarSystemHub({
         const aspectRatio = isVerySmall ? 0.86 : isNarrow ? 0.76 : 0.55;
         const baseRy = Math.min(h * (isNarrow ? 0.39 : 0.4), baseRx * aspectRatio);
 
-        // Smooth visual scale factor so planets & moons feel proportional on 320px AND 4K screens
-        const visualScale = Math.max(0.72, Math.min(1.65, Math.min(w, h) / 760));
+        // Smooth visual scale factor so planets stay bold & tactile from 320px up to 4K
+        const visualScale = Math.max(0.68, Math.min(1.55, Math.min(w, h) / 640));
 
         // 1. Draw Elliptical Orbit Paths
         for (const planet of PLANET_DESTINATIONS) {
@@ -302,7 +302,7 @@ export function SolarSystemHub({
           ctx.globalAlpha = 1;
 
           // Position planet DOM element with true 3D depth scale & z-index (passes in front/behind Sun!)
-          const depthScale = (0.78 + (depth + 1) * 0.22) * zoom * visualScale;
+          const depthScale = (0.86 + (depth + 1) * 0.16) * zoom * visualScale;
           const el = planetRefs.current[planet.id];
           if (el) {
             el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) scale(${depthScale.toFixed(3)})`;
@@ -325,7 +325,7 @@ export function SolarSystemHub({
 
         const earthPos = planetPositions.find((p) => p.planet.id === "earth");
         if (earthPos) {
-          const mR = 29 * zoom * visualScale;
+          const mR = 40 * zoom * visualScale;
           const mxPos = earthPos.x + Math.cos(moonAnglesRef.current.earth) * mR;
           const myPos = earthPos.y + Math.sin(moonAnglesRef.current.earth) * (mR * 0.52);
           ctx.beginPath();
@@ -336,20 +336,20 @@ export function SolarSystemHub({
 
           ctx.beginPath();
           ctx.fillStyle = "#e6e4de";
-          ctx.arc(mxPos, myPos, 2.3 * zoom * visualScale, 0, Math.PI * 2);
+          ctx.arc(mxPos, myPos, 2.8 * zoom * visualScale, 0, Math.PI * 2);
           ctx.fill();
         }
 
         const jupPos = planetPositions.find((p) => p.planet.id === "jupiter");
         if (jupPos) {
-          const r1 = 37 * zoom * visualScale;
-          const r2 = 46 * zoom * visualScale;
+          const r1 = 50 * zoom * visualScale;
+          const r2 = 62 * zoom * visualScale;
           ctx.beginPath();
           ctx.fillStyle = "#f0dfc8";
           ctx.arc(
             jupPos.x + Math.cos(moonAnglesRef.current.jupiter1) * r1,
             jupPos.y + Math.sin(moonAnglesRef.current.jupiter1) * (r1 * 0.45),
-            2.1 * zoom * visualScale,
+            2.6 * zoom * visualScale,
             0,
             Math.PI * 2
           );
@@ -360,7 +360,7 @@ export function SolarSystemHub({
           ctx.arc(
             jupPos.x + Math.cos(moonAnglesRef.current.jupiter2) * r2,
             jupPos.y + Math.sin(moonAnglesRef.current.jupiter2) * (r2 * 0.45),
-            1.7 * zoom * visualScale,
+            2.1 * zoom * visualScale,
             0,
             Math.PI * 2
           );
@@ -626,7 +626,7 @@ export function SolarSystemHub({
                   >
                     <PlanetGraphic
                       size={planet.size}
-                      className="w-7 h-7 xs:w-8 xs:h-8 sm:w-auto sm:h-auto drop-shadow-[0_8px_22px_rgba(0,0,0,0.8)]"
+                      className="block shrink-0 drop-shadow-[0_8px_22px_rgba(0,0,0,0.8)]"
                     />
                     {/* Dynamic directional shadow rotating so the sunlit side always faces the Sun */}
                     {planet.id !== "saturn" && (
